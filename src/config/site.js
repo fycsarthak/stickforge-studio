@@ -10,7 +10,7 @@ export const site = {
 
   // SHOWREEL — pick EXACTLY ONE source (or leave ''):
   //   '/showreel.mp4' | hosted .mp4 | YouTube | Drive file
-  showreelSrc: '',
+  showreelSrc: 'https://youtu.be/VO3LMgzZQMQ',
 
   // CONTACT FORM DELIVERY — pick ONE service:
   //   formspree : formspree.io -> create form -> copy the

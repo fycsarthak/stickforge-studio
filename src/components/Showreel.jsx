@@ -1,4 +1,3 @@
-import { Play } from 'lucide-react'
 import { site } from '../config/site'
 import { toEmbed, isDirectVideo } from '../lib/embed'
 import SectionTag from './SectionTag'
@@ -18,35 +17,20 @@ const CORNERS = [
 
 const PLAYER = 'w-full aspect-video bg-black'
 
-/* kept short on purpose: long single-line strings are
-   what your paste pipeline clips mid-quote */
 const ALLOW =
   'accelerometer; autoplay; clipboard-write; ' +
   'encrypted-media; gyroscope; picture-in-picture'
-
-const IMG =
-  'w-full h-full object-cover opacity-60 ' +
-  'grayscale-[40%]'
-
-const BOX =
-  'absolute inset-0 flex flex-col items-center ' +
-  'justify-center gap-4 text-center px-6'
-
-const TAG =
-  'font-mono text-[11px] tracking-[0.3em] ' +
-  'text-paper/90'
-
-const HINT =
-  'font-mono text-[10px] tracking-[0.15em] ' +
-  'text-fog max-w-md leading-relaxed'
 
 const META =
   'mt-4 flex flex-wrap gap-x-10 gap-y-2 font-mono ' +
   'text-[10px] tracking-[0.25em] text-fog'
 
-const PLACEHOLDER_IMG =
-  'https://picsum.photos/seed/' +
-  'stickforge-showreel/1920/1080'
+const EMPTY =
+  'relative aspect-video w-full overflow-hidden ' +
+  'grid place-items-center bg-panel'
+
+const EMPTYTXT =
+  'font-mono text-[11px] tracking-[0.3em] text-fog'
 
 export default function Showreel() {
   const src = site.showreelSrc
@@ -59,7 +43,7 @@ export default function Showreel() {
       <SectionTag
         index="01"
         title="SHOWREEL"
-        meta="BEST OF — CUT TBD"
+        meta="LATEST CUT — FULL REEL IN POST"
       />
 
       <div data-reveal className={FRAME}>
@@ -75,7 +59,7 @@ export default function Showreel() {
           embed ? (
             <iframe
               src={embed}
-              title="Stickforge Studio showreel"
+              title="Stickforge Studio — latest cut"
               className={PLAYER}
               loading="lazy"
               allow={ALLOW}
@@ -92,56 +76,17 @@ export default function Showreel() {
             </video>
           )
         ) : (
-          <div
-            className={
-              'relative aspect-video w-full ' +
-              'overflow-hidden'
-            }
-          >
-            <img
-              src={PLACEHOLDER_IMG}
-              alt="Showreel placeholder frame"
-              className={IMG}
-              loading="lazy"
-              decoding="async"
-            />
-            <div className={BOX}>
-              <span
-                className={
-                  'grid place-items-center ' +
-                  'w-16 h-16 ' +
-                  'border border-paper/60 text-paper'
-                }
-              >
-                <Play size={20} className="ml-0.5" />
-              </span>
-              <p className={TAG}>
-                SHOWREEL — FILE PENDING
-              </p>
-              <p className={HINT}>
-                Drop the reel at{' '}
-                <code className="text-signal">
-                  /public/showreel.mp4
-                </code>{' '}
-                or set{' '}
-                <code className="text-signal">
-                  showreelSrc
-                </code>{' '}
-                in{' '}
-                <code className="text-signal">
-                  src/config/site.js
-                </code>{' '}
-                (mp4, YouTube or Drive link)
-              </p>
-            </div>
+          <div className={EMPTY}>
+            <p className={EMPTYTXT}>
+              REEL IN POST — DROPPING SOON
+            </p>
           </div>
         )}
       </div>
 
       <div data-reveal className={META}>
-        <span>RUNTIME — TBD</span>
-        <span>SOUND DESIGN — TBD</span>
-        <span>GRADE — TBD</span>
+        <span>LATEST CUT — PLAYS ABOVE</span>
+        <span>FULL REEL — IN POST</span>
         <span className="text-signal">25 FPS</span>
       </div>
     </section>
