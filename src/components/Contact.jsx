@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   Instagram,
   Mail,
+  Phone,
   Youtube,
 } from 'lucide-react'
 import { site } from '../config/site'
@@ -53,6 +54,16 @@ const MODELINE =
 const ARROWCLS =
   'opacity-0 group-hover:opacity-100 ' +
   'transition-opacity'
+
+/* Contact info block — matches services copy size */
+const INFOBLOCK = 'mt-10 border-t border-line pt-8'
+const INFOTITLE =
+  'font-mono text-[10px] tracking-[0.25em] text-fog mb-4'
+const INFOLIST = 'space-y-3'
+const INFOROW =
+  'flex items-baseline justify-between gap-4 text-sm'
+const INFONAME = 'text-paper'
+const INFOVAL = 'font-mono text-[11px] text-fog text-right'
 
 const initial = {
   name: '',
@@ -134,7 +145,6 @@ export default function Contact() {
       _subject: 'New project — ' + values.type,
     }
 
-    /* wired mode: silent in-page POST to the service */
     if (wired) {
       setStatus('sending')
       try {
@@ -147,8 +157,6 @@ export default function Contact() {
       return
     }
 
-    /* zero-config mode: visitor's mail app opens with
-       the whole brief pre-filled, addressed to studio */
     const subject = encodeURIComponent(payload._subject)
     const body = encodeURIComponent(
       'Name: ' + payload.name + '\n' +
@@ -165,14 +173,14 @@ export default function Contact() {
   const socials = [
     {
       label: 'Email',
-      value: site.email,
-      href: 'mailto:' + site.email,
+      value: 'admin@stickforge-studio.com',
+      href: 'mailto:admin@stickforge-studio.com',
       Icon: Mail,
     },
     {
       label: 'Instagram',
-      value: 'Priyanshxvisuals',
-      href: site.instagram,
+      value: 'PriyanshxVisuals',
+      href: 'https://www.instagram.com/priyansh_xvisuals/',
       Icon: Instagram,
     },
     site.youtube && {
@@ -195,7 +203,7 @@ export default function Contact() {
         <div className={GRID}>
           <div className="md:col-span-5" data-reveal>
             <h2 className={HEAD}>
-              Let’s make something
+              Let's make something
               <br />
               <span className="text-outline">
                 worth watching.
@@ -236,6 +244,42 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
+
+            {/* Team contact info */}
+            <div className={INFOBLOCK}>
+              <p className={INFOTITLE}>
+                REACH THE TEAM DIRECTLY
+              </p>
+              <div className={INFOLIST}>
+                <div className={INFOROW}>
+                  <span className={INFONAME}>Ichigo</span>
+                  <a
+                    href="tel:+91700396719"
+                    className={INFOVAL}
+                  >
+                    +91 700396719
+                  </a>
+                </div>
+                <div className={INFOROW}>
+                  <span className={INFONAME}>Priyansh</span>
+                  <a
+                    href="tel:+919327080549"
+                    className={INFOVAL}
+                  >
+                    +91 9327080549
+                  </a>
+                </div>
+                <div className={INFOROW}>
+                  <span className={INFONAME}>Studio Email</span>
+                  <a
+                    href="mailto:admin@stickforge-studio.com"
+                    className={INFOVAL}
+                  >
+                    admin@stickforge-studio.com
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
           <form
@@ -337,13 +381,13 @@ export default function Contact() {
             >
               {status === 'sent' && (
                 <p className="text-signal">
-                  RECEIVED. WE’LL GET BACK TO YOU SHORTLY.
+                  RECEIVED. WE'LL GET BACK TO YOU SHORTLY.
                 </p>
               )}
               {status === 'error' && (
                 <p>
                   TRANSMISSION FAILED — EMAIL US DIRECTLY:{' '}
-                  {site.email}
+                  admin@stickforge-studio.com
                 </p>
               )}
               {status === 'mailto' && (

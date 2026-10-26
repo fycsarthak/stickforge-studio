@@ -24,13 +24,6 @@ const GRID =
   'grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 ' +
   'items-start'
 
-const FILLER =
-  'card-in md:col-span-8 border border-line bg-panel ' +
-  'p-6 flex flex-col justify-between gap-4'
-
-const FOOTNOTE =
-  'mt-12 font-mono text-[10px] tracking-[0.2em] text-fog'
-
 export default function Portfolio() {
   const [cat, setCat] = useState('All')
   const [active, setActive] = useState(null)
@@ -109,30 +102,6 @@ export default function Portfolio() {
                 onOpen={() => setActive(p)}
               />
             ))}
-            <div
-              className="hidden"
-              style={{ animationDelay: '240ms' }}
-            >
-              <p
-                className={
-                  'font-mono text-[10px] ' +
-                  'tracking-[0.25em] text-fog'
-                }
-              >
-                NEXT UPLOADS
-              </p>
-              <p
-                className={
-                  'text-fog text-sm leading-relaxed ' +
-                  'max-w-md'
-                }
-              >
-                More YouTube cuts land in this row as
-                links arrive. Add an entry with
-                linkType 'embed' in src/data/projects.js
-                and it appears here automatically.
-              </p>
-            </div>
           </div>
         </>
       )}
@@ -156,14 +125,6 @@ export default function Portfolio() {
           </div>
         </>
       )}
-
-      <p className={FOOTNOTE} data-reveal>
-        ● YOUTUBE PLAYS ON-SITE · DRIVE OPENS IN A NEW TAB ·
-        ADD LINKS IN{' '}
-        <span className="text-signal">
-          SRC/DATA/PROJECTS.JS
-        </span>
-      </p>
 
       {active && (
         <VideoModal
