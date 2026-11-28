@@ -18,7 +18,7 @@ const FILTERS =
 
 const BLOCK =
   'flex items-center gap-4 font-mono text-[10px] ' +
-  'tracking-[0.25em] text-fog mb-5 mt-16 first:mt-0'
+  'tracking-[0.25em] text-fog mb-5'
 
 const GRID =
   'grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 ' +
@@ -34,8 +34,6 @@ export default function Portfolio() {
       : projects.filter((p) => p.category === cat)),
     [cat],
   )
-  const yt = list.filter((p) => p.linkType === 'embed')
-  const drv = list.filter((p) => p.linkType === 'folder')
 
   const count = (c) => (c === 'All'
     ? projects.length
@@ -50,7 +48,11 @@ export default function Portfolio() {
       />
 
       <div className={HEADROW} data-reveal>
-        <h2 className="display text-4xl md:text-6xl max-w-xl">
+        <h2
+          className={
+            'display text-4xl md:text-6xl max-w-xl'
+          }
+        >
           The edit is{' '}
           <span className="text-outline">the story.</span>
         </h2>
@@ -59,9 +61,9 @@ export default function Portfolio() {
             'max-w-sm text-fog text-sm leading-relaxed'
           }
         >
-          YouTube cuts play right here on the site.
-          Drive folders open in a new tab — each one
-          holds multiple full videos.
+          Every cut below plays right here on the site.
+          Pick a category to open that shelf of the
+          library.
         </p>
       </div>
 
@@ -86,45 +88,23 @@ export default function Portfolio() {
         ))}
       </div>
 
-      {yt.length > 0 && (
-        <>
-          <div className={BLOCK}>
-            <span className="text-signal">[A]</span>
-            <span>STREAM ON SITE — YOUTUBE</span>
-            <span className="flex-1 border-t border-line" />
-          </div>
-          <div key={'yt' + cat} className={GRID}>
-            {yt.map((p, i) => (
-              <ProjectCard
-                key={p.id}
-                project={p}
-                index={i}
-                onOpen={() => setActive(p)}
-              />
-            ))}
-          </div>
-        </>
-      )}
+      <div className={BLOCK}>
+        <span className="text-signal">[●]</span>
+        <span>THE LIBRARY — VIMEO</span>
+        <span className="flex-1 border-t border-line" />
+        <span>{list.length} CUTS</span>
+      </div>
 
-      {drv.length > 0 && (
-        <>
-          <div className={BLOCK}>
-            <span className="text-signal">[B]</span>
-            <span>PROJECT FOLDERS — GOOGLE DRIVE</span>
-            <span className="flex-1 border-t border-line" />
-          </div>
-          <div key={'drv' + cat} className={GRID}>
-            {drv.map((p, i) => (
-              <ProjectCard
-                key={p.id}
-                project={p}
-                index={i}
-                onOpen={() => setActive(p)}
-              />
-            ))}
-          </div>
-        </>
-      )}
+      <div key={cat} className={GRID}>
+        {list.map((p, i) => (
+          <ProjectCard
+            key={p.id}
+            project={p}
+            index={i}
+            onOpen={() => setActive(p)}
+          />
+        ))}
+      </div>
 
       {active && (
         <VideoModal

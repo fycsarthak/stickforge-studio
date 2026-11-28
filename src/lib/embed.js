@@ -1,6 +1,3 @@
-/* Embed helpers: YouTube / Vimeo / Google Drive -> iframe
-   player URLs, plus direct-file detection for <video>. */
-
 const FILE_RE = /\.(mp4|webm|ogg|ogv|mov|m4v)(\?.*)?$/i
 
 export function isDirectVideo(url) {
@@ -11,27 +8,16 @@ export function isDirectVideo(url) {
   return FILE_RE.test(url)
 }
 
-function driveId(url) {
-  const u = new URL(url)
-  if (!u.hostname.includes('drive.google.com')) {
-    return null
-  }
-  const m = u.pathname.match(/\/file\/d\/([^/]+)/)
-  if (m) return m[1]
-  return u.searchParams.get('id')
-}
-
 const YT = 'https://www.youtube-nocookie.com/embed/'
+const VM = 'https://player.vimeo.com/video/'
+/* clean, professional player: no title/byline/portrait,
+   do-not-track, autoplay on open (user clicked) */
+const VM_PARAMS =
+  '?autoplay=1&title=0&byline=0&portrait=0&dnt=1'
 
 export function toEmbed(url) {
   try {
     const u = new URL(url)
-
-    const dId = driveId(url)
-    if (dId) {
-      return 'https://drive.google.com/file/d/'
-        + dId + '/preview'
-    }
 
     if (u.hostname.includes('youtu.be')) {
       return YT + u.pathname.slice(1) + '?rel=0'
@@ -47,8 +33,13 @@ export function toEmbed(url) {
     }
 
     if (u.hostname.includes('vimeo.com')) {
-      const id = u.pathname.split('/').filter(Boolean)[0]
-      if (id) return 'https://player.vimeo.com/video/' + id
+      const parts = u.pathname.split('/').filter(Boolean)
+      const id = parts[0]
+      const hash = parts[1] || u.searchParams.get('h')
+      if (id && /^\d+$/.test(id)) {
+        return VM + id + VM_PARAMS +
+          (hash ? '&h=' + hash : '')
+      }
     }
 
     return url
